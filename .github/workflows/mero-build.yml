@@ -51,9 +51,8 @@ jobs:
           Start-Process -FilePath $setup.FullName -ArgumentList '/S' -Wait
           Get-ChildItem "$env:LOCALAPPDATA\Programs" -ErrorAction SilentlyContinue | Select-Object Name
       - name: Open a video and capture the window
-        shell: pwsh
+        shell: powershell
         run: |
-          Add-Type -AssemblyName System.Windows.Forms
           ./tests/screenshot.ps1 -Exe "$env:LOCALAPPDATA\Programs\Mero Player\mero-player.exe" -Media "$env:GITHUB_WORKSPACE\tests\media\mero-smoke.mp4" -Out "$env:GITHUB_WORKSPACE\screenshot.png"
       - uses: actions/upload-artifact@v6
         if: always()
