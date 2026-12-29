@@ -54,9 +54,16 @@ jobs:
         shell: powershell
         run: |
           ./tests/screenshot.ps1 -Exe "$env:LOCALAPPDATA\Programs\Mero Player\mero-player.exe" -Media "$env:GITHUB_WORKSPACE\tests\media\mero-smoke.mp4" -Out "$env:GITHUB_WORKSPACE\screenshot.png"
+      - name: Capture installer, controls, settings and icon
+        shell: powershell
+        run: |
+          $setup = Get-ChildItem target/release/bundle/nsis/*x64-setup.exe | Where-Object { $_.Name -notmatch 'update' } | Select-Object -First 1
+          ./tests/branding.ps1 -Setup $setup.FullName -Exe "$env:LOCALAPPDATA\Programs\Mero Player\mero-player.exe" -Media "$env:GITHUB_WORKSPACE\tests\media\mero-smoke.mp4" -OutDir "$env:GITHUB_WORKSPACE\branding"
       - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: mero-player-screenshot
-          path: screenshot*.png
+          path: |
+            screenshot*.png
+            branding/*.png
           if-no-files-found: warn

@@ -866,7 +866,7 @@
       "sandbox": "Sandbox (recommended)",
       "full": "Full access",
       "sandboxTitle": "Media sandbox is on",
-      "sandboxBody": "Local media runs in restricted processes by default. Some plugins or external tools may have limited functionality. The sandbox can’t guarantee a file is safe. Manage this in Settings › Playback.",
+      "sandboxBody": "Files open in a restricted process so they cannot touch the rest of your system. Some plugins and external tools work with reduced features.\n\nChange this in Settings › Playback.",
       "fullTitle": "Allow full access?",
       "fullBody": "After restart, local media processes and approved video enhancement plugins can read and write files and access the network with your account permissions. Malicious media or plugins could expose or destroy your data. Use only with trusted sources. When you confirm, Mero Player will restart automatically. If tasks are running, the restart may be delayed.",
       "allow": "Allow and restart",

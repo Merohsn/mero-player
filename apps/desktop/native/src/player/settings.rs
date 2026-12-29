@@ -516,7 +516,7 @@ impl PlayerView {
                     .child(
                         div()
                             .text_color(palette.faint)
-                            .child("Based on OpenPlayer by AreChen and contributors, GPL-3.0."),
+                            .child("Built on OpenPlayer 4.0.0 by AreChen and contributors, GPL-3.0."),
                     ),
             );
         if let Some(version) = ui.version.as_ref() {
