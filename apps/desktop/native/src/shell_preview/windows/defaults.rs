@@ -21,9 +21,9 @@ use crate::media_paths::SUPPORTED_MEDIA_EXTENSIONS;
 use super::{OPENPLAYER_PROG_ID, OPENPLAYER_REGISTERED_APP_NAME, wide_null};
 
 const NO_ASSOCIATION: HRESULT = (0x8007_0000 | ERROR_NO_ASSOCIATION) as HRESULT;
-const PLAYER_EXECUTABLE: &str = "openplayer-desktop.exe";
-const OPENPLAYER_LEGACY_PROG_ID: &str = "OpenPlayer Media";
-const OPENPLAYER_DIRECT_PROG_ID: &str = "Applications\\openplayer-desktop.exe";
+const PLAYER_EXECUTABLE: &str = "mero-player.exe";
+const OPENPLAYER_LEGACY_PROG_ID: &str = "Mero Player Media";
+const OPENPLAYER_DIRECT_PROG_ID: &str = "Applications\\mero-player.exe";
 
 #[derive(Debug)]
 pub(super) enum DefaultApp {
@@ -233,7 +233,7 @@ mod tests {
             _ => DefaultApp::Unassigned,
         });
         assert!(status.is_default(".MP4"));
-        assert_eq!(status.app_name("mp4"), Some("OpenPlayer"));
+        assert_eq!(status.app_name("mp4"), Some("Mero Player"));
         assert!(!status.is_default("mkv"));
         assert_eq!(status.app_name(".MkV"), Some("播放器"));
         assert_eq!(status.app_name("flac"), None);

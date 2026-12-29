@@ -1,4 +1,4 @@
-# $0: file path. $7: exact expected size, or 0 for a small MCP executable.
+﻿# $0: file path. $7: exact expected size, or 0 for a small MCP executable.
 # $6: SHA-256 hex, empty on failure. Clobbers $0 through $5.
 Function HashOpenPlayerFile
   StrCpy $6 ""

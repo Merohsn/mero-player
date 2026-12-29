@@ -7,7 +7,7 @@ use std::{
 };
 
 const INSTALLER: &[u8] = b"verified package";
-const INSTALLER_NAME: &str = "OpenPlayer_2.0.1_amd64.AppImage";
+const INSTALLER_NAME: &str = "MeroPlayer_2.0.1_amd64.AppImage";
 
 fn asset(name: &str, size: usize) -> serde_json::Value {
     json!({ "name": name, "state": "uploaded", "size": size })
@@ -53,7 +53,7 @@ fn windows_updates_require_a_verified_full_fallback_and_the_exact_runtime() {
     assert_eq!(runtime_digest(&dll), None);
     fs::write(&dll, b"expected").unwrap();
     let hash = runtime_digest(&dll).unwrap();
-    let lite = format!("OpenPlayer_2.3.1_x64-update-{hash}.exe");
+    let lite = format!("MeroPlayer_2.3.1_x64-update-{hash}.exe");
     let list =
         |files| serde_json::from_value::<Release>(release("v2.3.1", false, false, files)).unwrap();
     let full_names = names("2.3.1", target, "x86_64");
@@ -115,7 +115,7 @@ fn chooses_the_newest_complete_stable_package_for_the_target() {
             "v2.0.5",
             false,
             false,
-            vec![asset("OpenPlayer_2.0.5_amd64.deb", 100)],
+            vec![asset("MeroPlayer_2.0.5_amd64.deb", 100)],
         ),
         release("v2.0.1", false, false, names("2.0.1", target, arch)),
         release("v2.0.4", false, false, names("2.0.4", target, arch)),
@@ -135,7 +135,7 @@ fn chooses_the_newest_complete_stable_package_for_the_target() {
     )
     .unwrap();
     assert_eq!(update.version, "2.0.4");
-    assert_eq!(update.name, "OpenPlayer_2.0.4_amd64.deb");
+    assert_eq!(update.name, "MeroPlayer_2.0.4_amd64.deb");
 }
 
 #[test]
@@ -150,7 +150,7 @@ fn matches_each_package_and_architecture_by_exact_name() {
     for (target, arch, suffix) in packages {
         assert_eq!(
             target.asset_name("2.0.1", arch).unwrap(),
-            format!("OpenPlayer_2.0.1_{suffix}")
+            format!("MeroPlayer_2.0.1_{suffix}")
         );
     }
     assert!(Target::MacDmg.asset_name("3.10.5", "x86_64").is_some());
@@ -158,7 +158,7 @@ fn matches_each_package_and_architecture_by_exact_name() {
         assert!(Target::MacDmg.asset_name(version, "x86_64").is_none());
         assert_eq!(
             Target::MacDmg.asset_name(version, "aarch64").unwrap(),
-            format!("OpenPlayer_{version}_arm64.dmg")
+            format!("MeroPlayer_{version}_arm64.dmg")
         );
     }
     assert!(Target::WindowsNsis.asset_name("2.0.1", "aarch64").is_none());
@@ -409,7 +409,7 @@ fn major_offer_is_separate_and_never_uses_a_lite_update() {
 fn opt_in_upgrade_uses_the_verified_package_path() {
     let (source, server) = serve_version(
         "3.0.0",
-        "OpenPlayer_3.0.0_amd64.AppImage",
+        "MeroPlayer_3.0.0_amd64.AppImage",
         INSTALLER,
         INSTALLER.len(),
     );
@@ -429,37 +429,37 @@ fn stable_players_receive_verified_patch_updates() {
             "3.0.1",
             Target::LinuxAppImage,
             "x86_64",
-            "OpenPlayer_3.0.1_amd64.AppImage",
+            "MeroPlayer_3.0.1_amd64.AppImage",
         ),
         (
             "3.10.6",
             Target::MacDmg,
             "x86_64",
-            "OpenPlayer_3.10.6_x64.dmg",
+            "MeroPlayer_3.10.6_x64.dmg",
         ),
         (
             "4.0.1",
             Target::MacDmg,
             "aarch64",
-            "OpenPlayer_4.0.1_arm64.dmg",
+            "MeroPlayer_4.0.1_arm64.dmg",
         ),
         (
             "4.0.1",
             Target::WindowsNsis,
             "x86_64",
-            "OpenPlayer_4.0.1_x64-setup.exe",
+            "MeroPlayer_4.0.1_x64-setup.exe",
         ),
         (
             "4.0.1",
             Target::LinuxDeb,
             "x86_64",
-            "OpenPlayer_4.0.1_amd64.deb",
+            "MeroPlayer_4.0.1_amd64.deb",
         ),
         (
             "4.0.1",
             Target::LinuxAppImage,
             "x86_64",
-            "OpenPlayer_4.0.1_amd64.AppImage",
+            "MeroPlayer_4.0.1_amd64.AppImage",
         ),
     ] {
         let (source, server) = serve_version(version, name, INSTALLER, INSTALLER.len());

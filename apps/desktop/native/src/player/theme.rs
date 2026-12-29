@@ -11,8 +11,8 @@ use std::{borrow::Cow, collections::HashMap, sync::LazyLock};
 use gpui::{AnyElement, AssetSource, Rgba, SharedString, prelude::*, px, rgba, svg};
 use serde::Deserialize;
 
-pub(super) const LOGO: &str = "openplayer-logo-transparent.svg";
-const LOGO_SVG: &[u8] = include_bytes!("../../icons/openplayer-logo-transparent.svg");
+pub(super) const LOGO: &str = "mero-player-logo.svg";
+const LOGO_SVG: &[u8] = include_bytes!("../../icons/mero-player-logo.svg");
 
 #[derive(Deserialize)]
 struct IconPath {

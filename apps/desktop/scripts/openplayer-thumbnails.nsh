@@ -1,10 +1,10 @@
-# The fixture redirects the entire extension, COM and preference namespace.
+﻿# The fixture redirects the entire extension, COM and preference namespace.
 !ifdef OP_THUMBNAIL_FIXTURE
   !define OP_CLASSES "${OP_THUMBNAIL_FIXTURE}\Classes"
   !define OP_THUMBNAILS "${OP_THUMBNAIL_FIXTURE}\Thumbnails"
 !else
   !define OP_CLASSES "Software\Classes"
-  !define OP_THUMBNAILS "Software\OpenPlayer\Thumbnails"
+  !define OP_THUMBNAILS "Software\Mero Player\Thumbnails"
 !endif
 !define OP_THUMBNAIL_CLSID "{6ABD24EF-A294-4B3B-8A54-6A291BD183F2}"
 !define OP_THUMBNAIL_CLASS "${OP_CLASSES}\CLSID\${OP_THUMBNAIL_CLSID}"

@@ -76,7 +76,7 @@ impl Jellyfin {
         conn.username.hash(&mut device);
         http.base.hash(&mut device);
         let client = format!(
-            r#"MediaBrowser Client="OpenPlayer", Device="Desktop", DeviceId="op-{:016x}", Version="{}""#,
+            r#"MediaBrowser Client="Mero Player", Device="Desktop", DeviceId="op-{:016x}", Version="{}""#,
             device.finish(),
             env!("CARGO_PKG_VERSION")
         );
@@ -309,7 +309,7 @@ impl Provider for Jellyfin {
         if transcode {
             body["MaxStreamingBitrate"] = json!(8_000_000);
             body["DeviceProfile"] = json!({
-                "Name": "OpenPlayer",
+                "Name": "Mero Player",
                 "MaxStreamingBitrate": 8_000_000,
                 "TranscodingProfiles": [{
                     "Container": "ts", "Type": "Video", "VideoCodec": "h264", "AudioCodec": "aac",

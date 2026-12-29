@@ -116,23 +116,23 @@ fn register_openplayer_handlers(
     handler: &OpenPlayerHandlerRegistration,
 ) -> Result<(), String> {
     write_reg_string(
-        "Software\\Classes\\OpenPlayer.Media",
+        "Software\\Classes\\MeroPlayer.Media",
         "",
-        "OpenPlayer media file",
+        "Mero Player media file",
     )?;
     write_reg_string(
-        "Software\\Classes\\OpenPlayer.Media\\DefaultIcon",
+        "Software\\Classes\\MeroPlayer.Media\\DefaultIcon",
         "",
         &handler.icon,
     )?;
-    write_reg_string("Software\\Classes\\OpenPlayer.Media\\shell", "", "open")?;
+    write_reg_string("Software\\Classes\\MeroPlayer.Media\\shell", "", "open")?;
     write_reg_string(
-        "Software\\Classes\\OpenPlayer.Media\\shell\\open",
+        "Software\\Classes\\MeroPlayer.Media\\shell\\open",
         "",
-        "Open with OpenPlayer",
+        "Open with Mero Player",
     )?;
     write_reg_string(
-        "Software\\Classes\\OpenPlayer.Media\\shell\\open\\command",
+        "Software\\Classes\\MeroPlayer.Media\\shell\\open\\command",
         "",
         &handler.command,
     )?;

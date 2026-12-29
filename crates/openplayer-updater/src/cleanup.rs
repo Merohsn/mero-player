@@ -17,7 +17,7 @@ fn ordinary(path: &Path, dir: bool) -> bool {
 }
 fn known(name: &str) -> bool {
     let Some((version, asset)) = name
-        .strip_prefix("OpenPlayer_")
+        .strip_prefix("MeroPlayer_")
         .and_then(|s| s.split_once('_'))
     else {
         return false;
@@ -59,7 +59,7 @@ pub fn clean_staging(root: &Path) {
             continue;
         }
         let package = path.join(&name);
-        let installed = name.starts_with(concat!("OpenPlayer_", env!("CARGO_PKG_VERSION"), "_"));
+        let installed = name.starts_with(concat!("MeroPlayer_", env!("CARGO_PKG_VERSION"), "_"));
         let stale = file
             .metadata()
             .and_then(|m| m.modified())
@@ -80,12 +80,12 @@ pub fn clean_staging(root: &Path) {
 }
 #[test]
 fn leaves_live_unknown_and_unowned_files_alone() {
-    assert!(!known("OpenPlayer_3.8.0_user-data"));
-    assert!(known("OpenPlayer_3.8.0_amd64.AppImage"));
+    assert!(!known("MeroPlayer_3.8.0_user-data"));
+    assert!(known("MeroPlayer_3.8.0_amd64.AppImage"));
     let root = tempfile::tempdir().unwrap();
     let dir = root.path().join("download-test");
     fs::create_dir(&dir).unwrap();
-    let name = concat!("OpenPlayer_", env!("CARGO_PKG_VERSION"), "_x64-setup.exe");
+    let name = concat!("MeroPlayer_", env!("CARGO_PKG_VERSION"), "_x64-setup.exe");
     fs::write(dir.join(name), b"").unwrap();
     fs::write(dir.join("mine"), b"private").unwrap();
     clean_staging(root.path());

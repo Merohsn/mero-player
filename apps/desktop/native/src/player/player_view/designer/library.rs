@@ -96,7 +96,7 @@ impl Selection {
             let bytes = theme::Assets
                 .load(builtin(key))?
                 .ok_or_else(|| anyhow::anyhow!("Unknown icon"))?;
-            design::credit(out, "OpenPlayer", "GPL-3.0");
+            design::credit(out, "Mero Player", "GPL-3.0");
             out.assign_icon(slot, "svg", bytes.into_owned().into(), false)
         }
     }

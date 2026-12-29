@@ -507,6 +507,17 @@ impl PlayerView {
                                     .child(ui.label("settings.about.description")),
                             ),
                     ),
+            )
+            .child(
+                card(palette)
+                    .child(heading("Amr Hassan", palette))
+                    .child(div().text_color(palette.muted).child("amrhassan23@yahoo.com"))
+                    .child(div().text_color(palette.muted).child("@AmrHassanESL"))
+                    .child(
+                        div()
+                            .text_color(palette.faint)
+                            .child("Based on OpenPlayer by AreChen and contributors, GPL-3.0."),
+                    ),
             );
         if let Some(version) = ui.version.as_ref() {
             body = body

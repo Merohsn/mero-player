@@ -250,7 +250,7 @@ impl PlayerView {
         if first_load && let Some(local) = staging {
             cx.background_executor()
                 .spawn(async move {
-                    crate::updater::clean_staging(&local.join("OpenPlayer").join("updates"));
+                    crate::updater::clean_staging(&local.join("Mero Player").join("updates"));
                 })
                 .detach();
         }

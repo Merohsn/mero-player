@@ -26,9 +26,9 @@ pub(super) use registration::register_shell_previews;
 pub(super) use settings::open_default_apps_settings;
 
 #[cfg(windows)]
-const OPENPLAYER_PROG_ID: &str = "OpenPlayer.Media";
+const OPENPLAYER_PROG_ID: &str = "MeroPlayer.Media";
 #[cfg(windows)]
-const OPENPLAYER_REGISTERED_APP_NAME: &str = "OpenPlayer";
+const OPENPLAYER_REGISTERED_APP_NAME: &str = "Mero Player";
 #[cfg(windows)]
 const OPENPLAYER_CAPABILITIES_KEY: &str = "Software\\OpenPlayer\\Capabilities";
 

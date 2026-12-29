@@ -1,7 +1,7 @@
-# A harness can keep several stdio sessions alive for the lifetime of the IDE.
+﻿# A harness can keep several stdio sessions alive for the lifetime of the IDE.
 # A normal desktop upgrade must leave their executable and handles alone.
-LangString McpUnavailable ${LANG_ENGLISH} "Could not update the OpenPlayer MCP bridge. Close its client connection and retry."
-LangString McpUnavailable ${LANG_SIMPCHINESE} "无法维护 OpenPlayer MCP 桥接程序。请关闭客户端中的 OpenPlayer MCP 连接后重试。"
+LangString McpUnavailable ${LANG_ENGLISH} "Could not update the Mero Player MCP bridge. Close its client connection and retry."
+LangString McpUnavailable ${LANG_SIMPCHINESE} "无法维护 Mero Player MCP 桥接程序。请关闭客户端中的 Mero Player MCP 连接后重试。"
 
 Function InstallOpenPlayerMcp
   Delete "$INSTDIR\openplayer-mcp.old"
@@ -49,7 +49,7 @@ retry:
   StrCpy $R9 6
   StrCpy $9 "$INSTDIR\openplayer-mcp.exe"
 attempt:
-!if "${NAME}" == "ReplaceOpenPlayerMcp"
+!if "${NAME}" == "ReplaceMero PlayerMcp"
   System::Call 'kernel32::MoveFileExW(w "$INSTDIR\openplayer-mcp.new", w r9, i 1)i.r0'
   StrCmp $0 0 locked done
 !else

@@ -38,8 +38,8 @@ impl<W: Write> Matroska<W> {
         ])?;
         let info = [
             number(&[0x2a, 0xd7, 0xb1], 1_000_000),
-            element(&[0x4d, 0x80], b"OpenPlayer"),
-            element(&[0x57, 0x41], b"OpenPlayer"),
+            element(&[0x4d, 0x80], b"Mero Player"),
+            element(&[0x57, 0x41], b"Mero Player"),
         ]
         .concat();
         sink.write_all(&element(&[0x15, 0x49, 0xa9, 0x66], &info))?;

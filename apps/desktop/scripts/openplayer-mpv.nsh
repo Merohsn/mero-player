@@ -1,4 +1,4 @@
-# Reuse a runtime only if its entire contents match the bundled DLL.
+﻿# Reuse a runtime only if its entire contents match the bundled DLL.
 Function CheckBundledMpv
   StrCpy $ReuseMpv 0
   StrCpy $0 "$INSTDIR\libmpv-2.dll"

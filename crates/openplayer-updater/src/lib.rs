@@ -10,8 +10,8 @@ use reqwest::{StatusCode, Url, blocking::Client, redirect::Policy};
 use serde::Deserialize;
 use sha2::{Digest, Sha256};
 
-const RELEASE_PATH: &str = "repos/AreChen/OpenPlayer/releases";
-const DOWNLOAD_PATH: &str = "AreChen/OpenPlayer/releases/download";
+const RELEASE_PATH: &str = "repos/Merohsn/mero-player/releases";
+const DOWNLOAD_PATH: &str = "Merohsn/mero-player/releases/download";
 const PAGE_SIZE: usize = 100;
 const RELEASE_LIST_LIMIT: usize = 16 * 1024 * 1024;
 const CHECKSUM_LIMIT: u64 = 1024;
@@ -46,7 +46,7 @@ impl Target {
             (Self::LinuxAppImage, "x86_64") => "amd64.AppImage",
             _ => return None,
         };
-        Some(format!("OpenPlayer_{version}_{suffix}"))
+        Some(format!("MeroPlayer_{version}_{suffix}"))
     }
 }
 
@@ -70,7 +70,7 @@ impl Update {
 
     #[cfg(any(windows, test))]
     fn prefer_lite(mut self, release: &Release, digest: &str) -> Self {
-        let name = format!("OpenPlayer_{}_x64-update-{digest}.exe", self.version);
+        let name = format!("MeroPlayer_{}_x64-update-{digest}.exe", self.version);
         if let Some(size) = release.asset_size(&name, self.size.saturating_sub(1))
             && let Some(checksum_size) =
                 release.asset_size(&format!("{name}.sha256"), CHECKSUM_LIMIT)

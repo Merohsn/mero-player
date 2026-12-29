@@ -12,7 +12,7 @@ use windows_sys::Win32::System::Registry::{
     HKEY_CURRENT_USER, RRF_RT_REG_SZ, RRF_SUBKEY_WOW6464KEY, RegGetValueW,
 };
 const UNINSTALL_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\OpenPlayer";
-const PLAYER_EXE: &str = "openplayer-desktop.exe";
+const PLAYER_EXE: &str = "mero-player.exe";
 
 pub(in crate::player) fn check() -> Result<updater::Offers> {
     installed_executable()?;
@@ -26,7 +26,7 @@ pub(in crate::player) fn download(
     let data = std::env::var_os("LOCALAPPDATA").context("Windows local app data is unavailable")?;
     updater::download_with_progress(
         update,
-        &PathBuf::from(data).join("OpenPlayer").join("updates"),
+        &PathBuf::from(data).join("Mero Player").join("updates"),
         progress,
     )
 }

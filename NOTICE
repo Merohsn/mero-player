@@ -35,3 +35,13 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+--------------------------------------------------------------------------------
+Mero Player
+
+Mero Player is a modified version of OpenPlayer (https://github.com/AreChen/OpenPlayer)
+by AreChen and the OpenPlayer contributors, distributed under the GNU General Public
+License version 3.0 only. Modifications in this repository: product name, application
+icon, About screen and contact details, installer branding, and the update channel
+(repointed at this repository's releases). No upstream source file has been removed.
+Source for every build: https://github.com/Merohsn/mero-player

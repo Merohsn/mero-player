@@ -1,11 +1,11 @@
-LangString OpenPlayerFilesUnavailable ${LANG_ENGLISH} "Windows could not access OpenPlayer's program files. Close the player if it is running, then select Retry."
-LangString OpenPlayerFilesUnavailable ${LANG_SIMPCHINESE} "无法访问 OpenPlayer 的程序文件。若播放器仍在运行，请关闭后点击「重试」。"
+﻿LangString OpenPlayerFilesUnavailable ${LANG_ENGLISH} "Windows could not access Mero Player's program files. Close the player if it is running, then select Retry."
+LangString OpenPlayerFilesUnavailable ${LANG_SIMPCHINESE} "无法访问 Mero Player 的程序文件。若播放器仍在运行，请关闭后点击「重试」。"
 
 !macro OpenPlayerProcessFunctions PREFIX FILE_ACCESS
 Function ${PREFIX}EnsureOpenPlayerStopped
 retry:
   StrCpy $R1 0
-  IfFileExists "$INSTDIR\openplayer-desktop.exe" 0 wait_for_files
+  IfFileExists "$INSTDIR\mero-player.exe" 0 wait_for_files
   Call ${PREFIX}RequestOpenPlayerClose
 
 wait_for_files:
@@ -15,7 +15,7 @@ wait_for_files:
   # Older players can take several seconds to release WebView and libmpv.
   StrCpy $0 75
 check_files:
-  StrCpy $1 "$INSTDIR\openplayer-desktop.exe"
+  StrCpy $1 "$INSTDIR\mero-player.exe"
   Call ${PREFIX}CheckOpenPlayerFile
   StrCmp $2 0 wait_for_release
 !if "${PREFIX}" == ""
@@ -62,7 +62,7 @@ done:
 FunctionEnd
 
 Function ${PREFIX}RequestOpenPlayerClose
-  GetFullPathName $2 "$INSTDIR\openplayer-desktop.exe"
+  GetFullPathName $2 "$INSTDIR\mero-player.exe"
   System::Call 'user32::GetDesktopWindow()p.R0'
   System::Call 'user32::FindWindowExW(p R0, p 0, p 0, p 0)p.r3'
 next_window:

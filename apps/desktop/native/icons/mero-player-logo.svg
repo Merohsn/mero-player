@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" fill="none" role="img" aria-labelledby="mero-logo-title">
+  <title id="mero-logo-title">Mero Player — orbit ring with a play mark</title>
+  <desc id="mero-logo-description">Two overlapping rings in Mero blue, a green play triangle in the left loop and green level bars in the right loop. Transparent background, no bitmap.</desc>
+  <g stroke="#2B489F" stroke-width="70" fill="none">
+    <circle cx="319" cy="500" r="184"/>
+    <circle cx="679" cy="500" r="184"/>
+  </g>
+  <polygon points="280,424 280,576 396,500" fill="#33AA77"/>
+  <g fill="#33AA77">
+    <rect x="618" y="452" width="28" height="96" rx="14"/>
+    <rect x="668" y="424" width="28" height="152" rx="14"/>
+    <rect x="718" y="440" width="28" height="120" rx="14"/>
+  </g>
+</svg>

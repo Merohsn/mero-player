@@ -66,7 +66,7 @@ try {
     $preview = Join-Path $previewRoot 'release/openplayer_plugin_preview.dll'
     $previewHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $preview).Hash
     $bundle = (New-Item -ItemType Directory -Force -Path (Join-Path $target 'release/bundle/nsis')).FullName
-    $installer = Join-Path $bundle "OpenPlayer_$($version)_x64-setup.exe"
+    $installer = Join-Path $bundle "MeroPlayer_$($version)_x64-setup.exe"
 
     # Generate both registration lists from the Rust media catalog.
     $catalog = Get-Content -Raw -LiteralPath (Join-Path $source 'src/media_paths/extensions.rs')
@@ -117,7 +117,7 @@ try {
     )
     & $Makensis @arguments
     if ($LASTEXITCODE -ne 0) { throw "NSIS failed with exit code $LASTEXITCODE" }
-    $lite = Join-Path $bundle "OpenPlayer_${version}_x64-update-$($digest.ToLowerInvariant()).exe"
+    $lite = Join-Path $bundle "MeroPlayer_${version}_x64-update-$($digest.ToLowerInvariant()).exe"
     $liteArguments = @('/DLITE_UPDATE') + @($arguments | ForEach-Object {
         if ($_ -like '/DINSTALLER=*') { "/DINSTALLER=$lite" } else { $_ }
     })

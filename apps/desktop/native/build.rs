@@ -36,8 +36,8 @@ BEGIN
     BEGIN
         BLOCK "040904B0"
         BEGIN
-            VALUE "FileDescription", "OpenPlayer\0"
-            VALUE "ProductName", "OpenPlayer\0"
+            VALUE "FileDescription", "Mero Player\0"
+            VALUE "ProductName", "Mero Player\0"
             VALUE "FileVersion", "{version}\0"
             VALUE "ProductVersion", "{version}\0"
         END
@@ -49,10 +49,10 @@ BEGIN
 END
 "#
     );
-    fs::write(&output, resource).expect("failed to write OpenPlayer Windows resources");
+    fs::write(&output, resource).expect("failed to write Mero Player Windows resources");
     // GPUI links Common Controls v6 even in the lib test harness. Its
     // activation context must be present before Windows resolves imports.
     embed_resource::compile_for_everything(output, embed_resource::NONE)
         .manifest_required()
-        .expect("failed to embed OpenPlayer Windows resources");
+        .expect("failed to embed Mero Player Windows resources");
 }

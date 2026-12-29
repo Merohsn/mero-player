@@ -47,7 +47,7 @@ mod window_layout;
 
 use self::{controller::Controller, player_view::PlayerView, video::VideoRenderer};
 
-const WINDOW_TITLE: &str = "OpenPlayer";
+const WINDOW_TITLE: &str = "Mero Player";
 
 #[derive(Default)]
 struct Options {
@@ -100,14 +100,14 @@ impl Options {
                 Some("--help" | "-h") => {
                     #[cfg(windows)]
                     println!(
-                        "openplayer-desktop [--adapter DXGI_INDEX] [MEDIA ... | URL] [PACKAGE.opplugin ...]"
+                        "mero-player [--adapter DXGI_INDEX] [MEDIA ... | URL] [PACKAGE.opplugin ...]"
                     );
                     #[cfg(unix)]
-                    println!("openplayer-desktop [MEDIA ... | URL] [PACKAGE.opplugin ...]");
+                    println!("mero-player [MEDIA ... | URL] [PACKAGE.opplugin ...]");
                     return Ok(None);
                 }
                 Some("--version" | "-V") => {
-                    println!("OpenPlayer {}", env!("CARGO_PKG_VERSION"));
+                    println!("Mero Player {}", env!("CARGO_PKG_VERSION"));
                     return Ok(None);
                 }
                 #[cfg(windows)]

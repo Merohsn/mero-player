@@ -37,10 +37,10 @@ use crate::player::{
     },
 };
 
-const REPOSITORY: &str = "https://github.com/AreChen/OpenPlayer";
-const RELEASES: &str = "https://github.com/AreChen/OpenPlayer/releases";
-const CONTRIBUTORS: &str = "https://github.com/AreChen/OpenPlayer/graphs/contributors";
-const LICENSE: &str = "https://github.com/AreChen/OpenPlayer/blob/main/LICENSE";
+const REPOSITORY: &str = "https://github.com/Merohsn/mero-player";
+const RELEASES: &str = "https://github.com/Merohsn/mero-player/releases";
+const CONTRIBUTORS: &str = "https://github.com/AreChen/OpenPlayer";
+const LICENSE: &str = "https://github.com/Merohsn/mero-player/blob/main/LICENSE";
 use super::preferences::{APPEARANCE, LAYOUT, MENU_ORDER, SETTINGS_WINDOW, TOOLBAR_ORDER};
 use crate::player::theme::catalog;
 use crate::player::window_layout::placement::Layout;
@@ -137,7 +137,7 @@ impl Controller {
 
     pub(super) fn version(&mut self) {
         self.ui.version = Some(Version {
-            name: "OpenPlayer".into(),
+            name: "Mero Player".into(),
             version: env!("CARGO_PKG_VERSION").into(),
             license: env!("CARGO_PKG_LICENSE").into(),
             license_url: LICENSE.into(),
@@ -151,7 +151,7 @@ impl Controller {
         let stored = match self.preferences.read() {
             Ok(stored) => stored,
             Err(error) => {
-                eprintln!("OpenPlayer preferences: {error:#}");
+                eprintln!("Mero Player preferences: {error:#}");
                 BTreeMap::new()
             }
         };
