@@ -2,7 +2,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Media,
-    [string]$Runtimes = "$env:APPDATA\dev.openplayer.app\storage\video-runtimes",
+    [string]$Runtimes = "$env:APPDATA\dev.mero.player\storage\video-runtimes",
     [string]$Cases = 'nr15fg2,nr15fg4,nr30fg2,nr10fg2,nr15fg6',
     [ValidateRange(320,3840)][int]$Width = 1280,
     [ValidateRange(1,10000)][int]$MemoryCycles = 50,

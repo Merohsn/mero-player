@@ -50,7 +50,7 @@ impl Target {
                 .filter(|p| p.is_absolute())
         }
         let executable = env::current_exe()?
-            .with_file_name(format!("openplayer-mcp{}", env::consts::EXE_SUFFIX));
+            .with_file_name(format!("mero-mcp{}", env::consts::EXE_SUFFIX));
         let home = env::home_dir().ok_or_else(|| io::Error::other("user home is unavailable"))?;
         Ok(Self {
             executable,

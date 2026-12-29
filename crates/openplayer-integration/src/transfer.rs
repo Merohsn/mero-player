@@ -12,7 +12,7 @@ impl Harness {
             return Ok(());
         };
         if ![
-            "dev.openplayer.app/storage",
+            "dev.mero.player/storage",
             "dev.openplayer.desktop/storage",
         ]
         .iter()

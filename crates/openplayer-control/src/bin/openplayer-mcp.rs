@@ -104,7 +104,7 @@ async fn main() -> io::Result<()> {
     let mut args = env::args_os().skip(1);
     let (Some(flag), Some(profile), None) = (args.next(), args.next(), args.next()) else {
         return Err(io::Error::other(
-            "Usage: openplayer-mcp --profile <absolute path>",
+            "Usage: mero-mcp --profile <absolute path>",
         ));
     };
     let profile = PathBuf::from(profile);

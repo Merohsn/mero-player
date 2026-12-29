@@ -136,7 +136,7 @@ fn primary(interop: Option<&str>, confined: bool) -> libmpv2::Result<Mpv> {
                 && root.is_absolute()
             {
                 let cache = root
-                    .join("dev.openplayer.app")
+                    .join("dev.mero.player")
                     .join("cache")
                     .join("shaders");
                 if let Some(dir) = cache.to_str()

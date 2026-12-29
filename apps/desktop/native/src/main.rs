@@ -7,12 +7,12 @@ fn main() {
     {
         use std::os::unix::process::CommandExt;
         let error = match std::env::current_exe() {
-            Ok(exe) => std::process::Command::new(exe.with_file_name("openplayer-mcp"))
+            Ok(exe) => std::process::Command::new(exe.with_file_name("mero-mcp"))
                 .args(std::env::args_os().skip(1))
                 .exec(),
             Err(error) => error,
         };
-        eprintln!("Unable to start OpenPlayer MCP: {error}");
+        eprintln!("Unable to start Mero MCP: {error}");
         std::process::exit(1);
     }
     #[cfg(windows)]

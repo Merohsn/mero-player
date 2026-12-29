@@ -496,7 +496,7 @@ impl PlayerView {
                             .gap_1()
                             .child(heading(
                                 ui.version.as_ref().map_or_else(
-                                    || "OpenPlayer".into(),
+                                    || "Mero Player".into(),
                                     |version| version.name.clone(),
                                 ),
                                 palette,

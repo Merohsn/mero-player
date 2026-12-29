@@ -4,9 +4,9 @@ LangString McpUnavailable ${LANG_ENGLISH} "Could not update the Mero Player MCP 
 LangString McpUnavailable ${LANG_SIMPCHINESE} "无法维护 Mero Player MCP 桥接程序。请关闭客户端中的 Mero Player MCP 连接后重试。"
 
 Function InstallOpenPlayerMcp
-  Delete "$INSTDIR\openplayer-mcp.old"
-  Delete "$INSTDIR\openplayer-mcp.new"
-  StrCpy $0 "$INSTDIR\openplayer-mcp.exe"
+  Delete "$INSTDIR\mero-mcp.old"
+  Delete "$INSTDIR\mero-mcp.new"
+  StrCpy $0 "$INSTDIR\mero-mcp.exe"
   StrCpy $7 0
   Call HashOpenPlayerFile
   StrCmp $6 "" stage
@@ -22,10 +22,10 @@ stage:
   # disconnecting any client, then swap it in on the same volume.
   ClearErrors
   SetOverwrite try
-  File /oname=openplayer-mcp.new "${MCP_EXE}"
+  File /oname=mero-mcp.new "${MCP_EXE}"
   SetOverwrite on
   IfErrors stage_failed
-  StrCpy $0 "$INSTDIR\openplayer-mcp.new"
+  StrCpy $0 "$INSTDIR\mero-mcp.new"
   StrCpy $7 0
   Call HashOpenPlayerFile
   StrCmp $6 "${MCP_SHA256}" 0 stage_failed
@@ -37,7 +37,7 @@ done:
   ClearErrors
   Return
 stage_failed:
-  Delete "$INSTDIR\openplayer-mcp.new"
+  Delete "$INSTDIR\mero-mcp.new"
   MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "$(McpUnavailable)" /SD IDCANCEL IDRETRY stage
   SetErrorLevel 2
   Abort
@@ -47,14 +47,14 @@ FunctionEnd
 Function ${NAME}
 retry:
   StrCpy $R9 6
-  StrCpy $9 "$INSTDIR\openplayer-mcp.exe"
+  StrCpy $9 "$INSTDIR\mero-mcp.exe"
 attempt:
 !if "${NAME}" == "ReplaceMero PlayerMcp"
-  System::Call 'kernel32::MoveFileExW(w "$INSTDIR\openplayer-mcp.new", w r9, i 1)i.r0'
+  System::Call 'kernel32::MoveFileExW(w "$INSTDIR\mero-mcp.new", w r9, i 1)i.r0'
   StrCmp $0 0 locked done
 !else
   ClearErrors
-  Delete "$INSTDIR\openplayer-mcp.exe"
+  Delete "$INSTDIR\mero-mcp.exe"
   IfErrors locked done
 !endif
 locked:
@@ -71,7 +71,7 @@ locked:
 check_process:
   StrCmp $2 0 finished
   System::Call '*$1(i, i, i .r3, p, i, i, i, i, i, &w260 .r4)'
-  StrCmp $4 "openplayer-mcp.exe" 0 next_process
+  StrCmp $4 "mero-mcp.exe" 0 next_process
   # Never target the harness or a namesake installed elsewhere. Verify and
   # terminate on the same handle so PID reuse cannot change the target.
   System::Call 'kernel32::OpenProcess(i 0x1001, i 0, i r3)p.r5'
@@ -95,12 +95,12 @@ wait:
   Goto attempt
 unavailable:
   MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "$(McpUnavailable)" /SD IDCANCEL IDRETRY retry
-  Delete "$INSTDIR\openplayer-mcp.new"
+  Delete "$INSTDIR\mero-mcp.new"
   SetErrorLevel 2
   Abort
 done:
-  Delete "$INSTDIR\openplayer-mcp.old"
-  Delete "$INSTDIR\openplayer-mcp.new"
+  Delete "$INSTDIR\mero-mcp.old"
+  Delete "$INSTDIR\mero-mcp.new"
   ClearErrors
 FunctionEnd
 !macroend

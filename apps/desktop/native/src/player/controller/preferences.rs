@@ -145,7 +145,7 @@ pub(super) fn storage_directory() -> PathBuf {
             _ => "dev.openplayer.gpui-smoke".to_owned(),
         },
         None if cfg!(target_os = "macos") => "dev.openplayer.desktop".to_owned(),
-        None => "dev.openplayer.app".to_owned(),
+        None => "dev.mero.player".to_owned(),
     };
     #[cfg(windows)]
     let data = std::env::var_os("APPDATA")
@@ -258,7 +258,7 @@ impl Preferences {
         if smoke_profile().is_none()
             && let Some(path) = std::env::var_os("LOCALAPPDATA").map(PathBuf::from)
         {
-            let source = path.join(r"dev.openplayer.app\EBWebView\Default\Local Storage\leveldb");
+            let source = path.join(r"dev.mero.player\EBWebView\Default\Local Storage\leveldb");
             match legacy_shortcuts::read(&source) {
                 Ok(Some(bindings)) => match self.store_imported_shortcuts(&bindings) {
                     Ok(effective) => return effective,

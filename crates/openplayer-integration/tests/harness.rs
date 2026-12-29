@@ -61,7 +61,7 @@ fn profiles(root: &Path) -> (Target, Target) {
     let mut old = fixture(root);
     old.profile = root.join("dev.openplayer.gpui-smoke-acceptance300/storage");
     let mut new = old.clone();
-    new.profile = root.join("dev.openplayer.app/storage");
+    new.profile = root.join("dev.mero.player/storage");
     new.executable = root
         .join("installed")
         .join(old.executable.file_name().unwrap());

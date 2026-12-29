@@ -43,7 +43,7 @@ pub(super) fn launch(profile: &Path) -> Result<Option<String>, String> {
     else {
         return Ok(None);
     };
-    if folder != "dev.openplayer.app" && openplayer_control::smoke_suffix(folder).is_none() {
+    if folder != "dev.mero.player" && openplayer_control::smoke_suffix(folder).is_none() {
         return Ok(None);
     }
     let expected = Path::new(&root).join(folder).join("storage");

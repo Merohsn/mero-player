@@ -121,7 +121,7 @@ export class PackageSmokeHost {
         this.environment.XDG_CONFIG_HOME = join(this.profile, "config");
         this.environment.XDG_DATA_HOME = join(this.profile, "data");
         this.environment.XDG_CACHE_HOME = join(this.profile, "cache");
-        this.storage = join(this.environment.XDG_DATA_HOME, "dev.openplayer.app", "storage");
+        this.storage = join(this.environment.XDG_DATA_HOME, "dev.mero.player", "storage");
         const listed = await Promise.all(
           ["openplayer", "open-player"].map((name) => attempt("dpkg-query", ["-W", "-f=${db:Status-Status}", name])),
         );

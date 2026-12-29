@@ -325,9 +325,9 @@ fn run_player() -> Result<()> {
                 display_id: launch.display_id,
                 #[cfg(target_os = "linux")]
                 window_decorations: Some(gpui::WindowDecorations::Client),
-                // GNOME matches this to dev.openplayer.app.desktop for the dock icon and name.
+                // GNOME matches this to dev.mero.player.desktop for the dock icon and name.
                 #[cfg(target_os = "linux")]
-                app_id: Some("dev.openplayer.app".into()),
+                app_id: Some("dev.mero.player".into()),
                 #[cfg(target_os = "linux")]
                 window_background: gpui::WindowBackgroundAppearance::Transparent,
                 #[cfg(target_os = "macos")]
