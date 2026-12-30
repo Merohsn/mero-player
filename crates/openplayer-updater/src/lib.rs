@@ -558,7 +558,7 @@ impl Source {
     fn client(&self) -> Result<Client> {
         let source = self.clone();
         let builder = Client::builder()
-            .user_agent(concat!("OpenPlayer/", env!("CARGO_PKG_VERSION")))
+            .user_agent(concat!("MeroPlayer/", env!("CARGO_PKG_VERSION")))
             .connect_timeout(Duration::from_secs(8))
             .referer(false)
             .redirect(Policy::custom(move |attempt| {

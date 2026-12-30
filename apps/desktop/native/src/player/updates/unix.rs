@@ -14,7 +14,7 @@ fn package() -> Result<&'static InstalledPackage> {
     PACKAGE
         .get_or_init(InstalledPackage::detect)
         .as_ref()
-        .context("updates require an installed OpenPlayer package")
+        .context("updates require an installed Mero Player package")
 }
 
 pub(in crate::player) fn check() -> Result<updater::Offers> {
@@ -27,7 +27,7 @@ pub(in crate::player) fn download(
 ) -> Result<DownloadedUpdate> {
     let directory = dirs::cache_dir()
         .context("cannot locate user cache")?
-        .join("OpenPlayer/updates");
+        .join("Mero Player/updates");
     updater::download_with_progress(update, &directory, progress)
 }
 

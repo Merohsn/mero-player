@@ -11,7 +11,7 @@ use std::{
 use windows_sys::Win32::System::Registry::{
     HKEY_CURRENT_USER, RRF_RT_REG_SZ, RRF_SUBKEY_WOW6464KEY, RegGetValueW,
 };
-const UNINSTALL_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\OpenPlayer";
+const UNINSTALL_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Mero Player";
 const PLAYER_EXE: &str = "mero-player.exe";
 
 pub(in crate::player) fn check() -> Result<updater::Offers> {
@@ -38,7 +38,7 @@ fn launch(installer: &DownloadedUpdate, smoke: Option<&UpdateSmoke>) -> Result<C
     let mut command = Command::new(path);
     command.current_dir(path.parent().context("missing installer directory")?);
     command.args(setup_arguments(smoke.map(|s| s.action)));
-    command.spawn().context("could not start OpenPlayer Setup")
+    command.spawn().context("could not start Mero Player Setup")
 }
 
 fn setup_arguments(smoke: Option<SmokeAction>) -> &'static [&'static str] {
@@ -67,7 +67,7 @@ fn installed_executable() -> Result<()> {
     };
     ensure!(
         result == 0,
-        "OpenPlayer is not registered as an installed application"
+        "Mero Player is not registered as an installed application"
     );
     let value = &value[..size as usize / size_of::<u16>()];
     let directory = PathBuf::from(OsString::from_wide(
@@ -75,14 +75,14 @@ fn installed_executable() -> Result<()> {
     ));
     ensure!(
         directory.is_absolute(),
-        "OpenPlayer has an invalid installation path"
+        "Mero Player has an invalid installation path"
     );
     // A development or portable copy must not replace a separate registered installation.
     let installed = directory.join(PLAYER_EXE).canonicalize()?;
     let current = std::env::current_exe()?.canonicalize()?;
     ensure!(
         current == installed,
-        "the running copy of OpenPlayer is not registered for updates"
+        "the running copy of Mero Player is not registered for updates"
     );
     Ok(())
 }
@@ -102,7 +102,7 @@ pub(in crate::player) fn install(
     }
     let status = process
         .wait()
-        .context("could not wait for OpenPlayer Setup")?;
+        .context("could not wait for Mero Player Setup")?;
     if let Some(s) = smoke {
         s.record(&format!("installer-exit:{}", status.code().unwrap_or(-1)));
     }
@@ -114,7 +114,7 @@ pub(in crate::player) fn install(
     }
     ensure!(
         status.success() || (smoke.is_some() && status.code() == Some(1)),
-        "OpenPlayer Setup exited with {status}"
+        "Mero Player Setup exited with {status}"
     );
     Ok(InstallResult::Ready)
 }
