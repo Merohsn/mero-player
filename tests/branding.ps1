@@ -116,6 +116,28 @@ if ($playerProc.MainWindowHandle -ne 0) {
 Start-Sleep -Seconds 5
 Grab-Window $appId 'settings.png'
 
+# 3a. his own state: light theme with the green accent, then the menu over video
+$settingsProc = Get-Process -Id $appId
+if ($settingsProc.MainWindowHandle -ne 0) {
+  [void][Grab3]::ClickAt([IntPtr]$settingsProc.MainWindowHandle, 508, 365)   # Studio Light card
+  Start-Sleep -Seconds 2
+  [void][Grab3]::ClickAt([IntPtr]$settingsProc.MainWindowHandle, 378, 672)   # green accent swatch
+  Start-Sleep -Seconds 3
+  Grab-Window $appId 'appearance-light.png'
+  [System.Windows.Forms.SendKeys]::SendWait('{ESC}')
+  Start-Sleep -Seconds 2
+  $playerProc = Get-Process -Id $appId
+  if ($playerProc.MainWindowHandle -ne 0) {
+    [void][Grab3]::RightClickAt([IntPtr]$playerProc.MainWindowHandle, 300, 200)
+    Start-Sleep -Seconds 3
+    Grab-Window $appId 'menu-light.png'
+    [System.Windows.Forms.SendKeys]::SendWait('{ESC}')
+    Start-Sleep -Seconds 1
+    [System.Windows.Forms.SendKeys]::SendWait('^,')
+    Start-Sleep -Seconds 3
+  }
+}
+
 # 3b. the About page inside the settings sidebar (System group, last entry)
 $settingsProc = Get-Process -Id $appId
 if ($settingsProc.MainWindowHandle -ne 0) {
