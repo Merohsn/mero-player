@@ -36,6 +36,8 @@ jobs:
       - name: Check the accent contrast rules
         shell: pwsh
         run: |
+          # The test binary links libmpv, so the runtime has to be on PATH.
+          $env:PATH = "$env:GITHUB_WORKSPACE\vendor\native\mpv\windows-x64;$env:PATH"
           cargo test --locked -p openplayer-desktop --lib contrast_tests -- --nocapture
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: List output
