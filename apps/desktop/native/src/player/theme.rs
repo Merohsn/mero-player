@@ -290,11 +290,16 @@ impl Palette {
                 .filter(|n| n.is_finite())
                 .unwrap_or(v)
         };
-        let accent = color("--accent", 0xcaa05dff);
+        let raw_accent = color("--accent", 0xcaa05dff);
         let panel = color("--panel", 0x080a0cb8);
         let strong = color("--panel-strong", 0x080a0ce0);
         let control = color("--control", 0x121519b8);
         let surface = color("--surface", 0x050607ff);
+        // Foreground uses of the accent (icons, labels, glyphs) must stay legible on
+        // the surface they sit on; fills keep the accent the user chose.
+        let accent = readable_on(raw_accent, surface, 4.5);
+        let muted = readable_on(color("--muted", 0xccc4b8ff), surface, 6.);
+        let faint = readable_on(color("--faint", 0xaaa294ff), surface, 4.5);
         let transport = Rgba {
             a: metric("transportOpacity", transport_opacity.clamp(0., 1.) as f32),
             ..custom("--transport").unwrap_or(strong)
@@ -340,8 +345,8 @@ impl Palette {
             },
             transport,
             text: color("--text", 0xece7ddff),
-            muted: color("--muted", 0xccc4b8ff),
-            faint: color("--faint", 0xaaa294ff),
+            muted,
+            faint,
             accent,
             accent_soft: Rgba { a: 0.16, ..accent },
             accent_muted: Rgba { a: 0.22, ..accent },
@@ -351,6 +356,41 @@ impl Palette {
             control,
         }
     }
+}
+
+/// Contrast ratio between two colours, using the WCAG relative luminance.
+pub(super) fn contrast(a: Rgba, b: Rgba) -> f32 {
+    let (la, lb) = (luminance(a), luminance(b));
+    let (hi, lo) = if la > lb { (la, lb) } else { (lb, la) };
+    (hi + 0.05) / (lo + 0.05)
+}
+
+/// Pull a colour toward black on a light surface, or toward white on a dark one,
+/// until it reads against that surface. A pale accent keeps its hue but stops
+/// disappearing on a light menu, a light panel or the transport bar over video.
+pub(super) fn readable_on(ink: Rgba, surface: Rgba, ratio: f32) -> Rgba {
+    if contrast(ink, surface) >= ratio {
+        return ink;
+    }
+    let light_surface = luminance(surface) > 0.35;
+    let mut out = ink;
+    for step in 1..=40 {
+        let t = step as f32 / 40.0;
+        out = if light_surface {
+            Rgba { r: ink.r * (1. - t), g: ink.g * (1. - t), b: ink.b * (1. - t), a: ink.a }
+        } else {
+            Rgba {
+                r: ink.r + (1. - ink.r) * t,
+                g: ink.g + (1. - ink.g) * t,
+                b: ink.b + (1. - ink.b) * t,
+                a: ink.a,
+            }
+        };
+        if contrast(out, surface) >= ratio {
+            break;
+        }
+    }
+    out
 }
 
 pub(super) fn luminance(c: Rgba) -> f32 {

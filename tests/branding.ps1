@@ -27,6 +27,14 @@ public static class Grab3 {
         System.Threading.Thread.Sleep(60);
         mouse_event(0x0004, 0, 0, 0, IntPtr.Zero);
     }
+    public static void RightClickAt(IntPtr hwnd, int x, int y) {
+        RECT r; if (!GetWindowRect(hwnd, out r)) return;
+        SetCursorPos(r.Left + x, r.Top + y);
+        System.Threading.Thread.Sleep(150);
+        mouse_event(0x0008, 0, 0, 0, IntPtr.Zero);
+        System.Threading.Thread.Sleep(60);
+        mouse_event(0x0010, 0, 0, 0, IntPtr.Zero);
+    }
     public static void Wiggle() {
         mouse_event(0x0001, 3, 2, 0, IntPtr.Zero);
         System.Threading.Thread.Sleep(60);
@@ -91,6 +99,16 @@ $appId = $appProc.Id
 if (-not (Wait-Window $appId 40)) { throw 'The player never opened a window.' }
 Start-Sleep -Seconds 6
 Grab-Window $appId 'player-controls.png'
+
+# 2b. the context menu over the video, the state he complained about
+$playerProc = Get-Process -Id $appId
+if ($playerProc.MainWindowHandle -ne 0) {
+  [void][Grab3]::RightClickAt([IntPtr]$playerProc.MainWindowHandle, 300, 200)
+  Start-Sleep -Seconds 3
+  Grab-Window $appId 'menu.png'
+  [System.Windows.Forms.SendKeys]::SendWait('{ESC}')
+  Start-Sleep -Seconds 1
+}
 
 # 3. the settings window, which carries the About panel
 [void][Grab3]::SetForegroundWindow([IntPtr]$appProc.MainWindowHandle)
