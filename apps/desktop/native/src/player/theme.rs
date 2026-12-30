@@ -13,6 +13,18 @@ use serde::Deserialize;
 
 pub(super) const LOGO: &str = "mero-player-logo.svg";
 const LOGO_SVG: &[u8] = include_bytes!("../../icons/mero-player-logo.svg");
+const LOGO_PNG: &[u8] = include_bytes!("../../icons/mero-player-logo.png");
+
+/// The app artwork as a bitmap, decoded once. The SVG path cannot carry the
+/// raster, so the logo is drawn from the PNG instead.
+static LOGO_IMAGE: LazyLock<Option<std::sync::Arc<gpui::RenderImage>>> = LazyLock::new(|| {
+    let mut image =
+        image::load_from_memory_with_format(LOGO_PNG, image::ImageFormat::Png).ok()?.to_rgba8();
+    for pixel in image.pixels_mut() {
+        pixel.0.swap(0, 2);
+    }
+    Some(std::sync::Arc::new(gpui::RenderImage::new([image::Frame::new(image)])))
+});
 
 #[derive(Deserialize)]
 struct IconPath {
@@ -143,12 +155,36 @@ pub(super) fn caret(color: Rgba, angle: f32) -> AnyElement {
         .into_any_element()
 }
 
+fn logo_bitmap(size: f32) -> Option<AnyElement> {
+    LOGO_IMAGE.as_ref().map(|image| {
+        gpui::img(image.clone())
+            .object_fit(gpui::ObjectFit::Contain)
+            .size(px(size))
+            .flex_none()
+            .into_any_element()
+    })
+}
+
 pub(super) fn about_logo(accent: Rgba, size: f32) -> AnyElement {
-    icon(format!("aboutLogo|{LOGO}"), accent, size)
+    if let Some(themed) = icons::lookup("aboutLogo", accent).or_else(|| icons::lookup("logo", accent)) {
+        return gpui::img(themed)
+            .object_fit(gpui::ObjectFit::Contain)
+            .size(px(size))
+            .flex_none()
+            .into_any_element();
+    }
+    logo_bitmap(size).unwrap_or_else(|| icon(format!("aboutLogo|{LOGO}"), accent, size))
 }
 
 pub(super) fn logo(accent: Rgba, size: f32) -> AnyElement {
-    icon(LOGO, accent, size)
+    if let Some(themed) = icons::lookup("logo", accent) {
+        return gpui::img(themed)
+            .object_fit(gpui::ObjectFit::Contain)
+            .size(px(size))
+            .flex_none()
+            .into_any_element();
+    }
+    logo_bitmap(size).unwrap_or_else(|| icon(LOGO, accent, size))
 }
 
 #[derive(Clone, Copy)]
