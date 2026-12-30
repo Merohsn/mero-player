@@ -107,7 +107,28 @@ if ($settingsProc.MainWindowHandle -ne 0) {
 }
 Get-Process -Id $appId | ForEach-Object { Write-Output "player window title: $($_.MainWindowTitle)" }
 
-# 4. the icon inside the installed executable
-$icon = [System.Drawing.Icon]::ExtractAssociatedIcon($ExePath)
-$icon.ToBitmap().Save((Join-Path $OutDir 'icon-installed.png'), [System.Drawing.Imaging.ImageFormat]::Png)
+# 4. the icon resources inside the shipped executable, at several sizes
+Add-Type -TypeDefinition @"
+using System;
+using System.Runtime.InteropServices;
+public static class IconPick {
+    [DllImport("user32.dll", CharSet=CharSet.Unicode)]
+    public static extern uint PrivateExtractIcons(string file, int index, int cx, int cy, IntPtr[] icons, uint[] ids, uint count, uint flags);
+    [DllImport("user32.dll")] public static extern bool DestroyIcon(IntPtr icon);
+}
+"@
+foreach ($size in 16, 48, 256) {
+  $handles = New-Object IntPtr[] 1
+  $ids = New-Object uint32[] 1
+  $got = [IconPick]::PrivateExtractIcons($ExePath, 0, $size, $size, $handles, $ids, 1, 0)
+  if ($got -ge 1 -and $handles[0] -ne [IntPtr]::Zero) {
+    $ico = [System.Drawing.Icon]::FromHandle($handles[0])
+    $bmp = $ico.ToBitmap()
+    $bmp.Save((Join-Path $OutDir ("exe-icon-$size.png")), [System.Drawing.Imaging.ImageFormat]::Png)
+    Write-Output ("exe-icon-$size.png : {0}x{1} from the shipped exe" -f $bmp.Width, $bmp.Height)
+    [void][IconPick]::DestroyIcon($handles[0])
+  } else { Write-Output "exe-icon-$size.png : nothing extracted" }
+}
+$assoc = [System.Drawing.Icon]::ExtractAssociatedIcon($ExePath)
+$assoc.ToBitmap().Save((Join-Path $OutDir 'icon-installed.png'), [System.Drawing.Imaging.ImageFormat]::Png)
 Write-Output 'icon-installed.png written'
