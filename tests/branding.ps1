@@ -18,6 +18,16 @@ public static class Grab3 {
     [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
     [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c);
     [DllImport("user32.dll")] static extern void mouse_event(uint flags, int dx, int dy, uint data, IntPtr extra);
+    [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
+    [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
+    public static void ClickAt(IntPtr hwnd, int x, int y) {
+        RECT r; if (!GetWindowRect(hwnd, out r)) return;
+        SetCursorPos(r.Left + x, r.Top + y);
+        System.Threading.Thread.Sleep(150);
+        mouse_event(0x0002, 0, 0, 0, IntPtr.Zero);
+        System.Threading.Thread.Sleep(60);
+        mouse_event(0x0004, 0, 0, 0, IntPtr.Zero);
+    }
     public static void Wiggle() {
         mouse_event(0x0001, 3, 2, 0, IntPtr.Zero);
         System.Threading.Thread.Sleep(60);
@@ -88,6 +98,14 @@ Grab-Window $appId 'player-controls.png'
 [System.Windows.Forms.SendKeys]::SendWait('^,')
 Start-Sleep -Seconds 5
 Grab-Window $appId 'settings.png'
+
+# 3b. the About page inside the settings sidebar (System group, last entry)
+$settingsProc = Get-Process -Id $appId
+if ($settingsProc.MainWindowHandle -ne 0) {
+  [void][Grab3]::ClickAt([IntPtr]$settingsProc.MainWindowHandle, 78, 670)
+  Start-Sleep -Seconds 4
+  Grab-Window $appId 'about.png'
+}
 Get-Process -Id $appId | ForEach-Object { Write-Output "player window title: $($_.MainWindowTitle)" }
 
 # 4. the icon inside the installed executable
