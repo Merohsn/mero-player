@@ -434,3 +434,46 @@ pub(super) fn parse(value: &str) -> Option<Rgba> {
         a: if has_alpha { parts.next()?.ok()? } else { 1. },
     })
 }
+
+#[cfg(test)]
+mod contrast_tests {
+    use super::*;
+
+    fn c(r: u32, g: u32, b: u32) -> Rgba {
+        rgba((r << 24) | (g << 16) | (b << 8) | 0xff)
+    }
+
+    #[test]
+    fn pale_accent_becomes_readable_on_a_light_surface() {
+        let surface = c(0xFC, 0xFC, 0xFC);
+        let mint = c(0xA5, 0xC6, 0xBB);
+        assert!(contrast(mint, surface) < 2., "the pale accent starts unreadable");
+        let ink = readable_on(mint, surface, 4.5);
+        assert!(
+            contrast(ink, surface) >= 4.5,
+            "accent ink must clear 4.5 to 1, got {}",
+            contrast(ink, surface)
+        );
+        assert!(luminance(ink) < luminance(mint), "it must get darker, not lighter");
+    }
+
+    #[test]
+    fn accent_that_already_reads_is_left_alone() {
+        let surface = c(0xFC, 0xFC, 0xFC);
+        let brown = c(0x95, 0x58, 0x09);
+        assert!(contrast(brown, surface) >= 4.5);
+        assert_eq!(readable_on(brown, surface, 4.5).r, brown.r);
+        assert_eq!(readable_on(brown, surface, 4.5).g, brown.g);
+        assert_eq!(readable_on(brown, surface, 4.5).b, brown.b);
+    }
+
+    #[test]
+    fn dark_surface_lightens_instead_of_darkening() {
+        let surface = c(0x08, 0x0A, 0x0C);
+        let navy = c(0x1B, 0x22, 0x38);
+        assert!(contrast(navy, surface) < 4.5);
+        let ink = readable_on(navy, surface, 4.5);
+        assert!(contrast(ink, surface) >= 4.5);
+        assert!(luminance(ink) > luminance(navy), "on a dark surface it must get lighter");
+    }
+}

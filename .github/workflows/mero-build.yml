@@ -33,6 +33,11 @@ jobs:
       - name: Build installer
         shell: pwsh
         run: ./apps/desktop/scripts/build-windows.ps1
+      - name: Check the accent contrast rules
+        shell: pwsh
+        run: |
+          cargo test --locked -p openplayer-desktop --lib contrast_tests -- --nocapture
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: List output
         shell: pwsh
         run: Get-ChildItem -Recurse target/release/bundle/nsis | Select-Object Name,Length
