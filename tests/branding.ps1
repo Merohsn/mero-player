@@ -116,6 +116,16 @@ if ($playerProc.MainWindowHandle -ne 0) {
 Start-Sleep -Seconds 5
 Grab-Window $appId 'settings.png'
 
+# 3.0 the Sound page: the equaliser, presets and effects
+$settingsProc = Get-Process -Id $appId
+if ($settingsProc.MainWindowHandle -ne 0) {
+  [void][Grab3]::ClickAt([IntPtr]$settingsProc.MainWindowHandle, 78, 184)   # Sound
+  Start-Sleep -Seconds 4
+  Grab-Window $appId 'sound.png'
+  [void][Grab3]::ClickAt([IntPtr]$settingsProc.MainWindowHandle, 78, 112)   # back to Appearance
+  Start-Sleep -Seconds 2
+}
+
 # 3a. his own state: light theme with the green accent, then the menu over video
 $settingsProc = Get-Process -Id $appId
 if ($settingsProc.MainWindowHandle -ne 0) {

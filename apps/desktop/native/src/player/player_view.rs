@@ -1163,20 +1163,20 @@ impl PlayerView {
             let mut audio = self.controller.audio.clone();
             let rounded = level.round() as i32;
             let handled = if let Some(i) = BAND_KEYS.iter().position(|key| *key == kind) {
-                audio.bands[i] = (rounded - GAIN as i32).clamp(-(GAIN as i32), GAIN as i32) as i8;
+                audio.bands[i] = (rounded - GAIN as i32).clamp(-(GAIN as i32), GAIN as i32) as i16;
                 true
             } else {
                 match kind {
                     "eqBass" => {
-                        audio.bass = rounded.clamp(0, TONE as i32) as i8;
+                        audio.bass = rounded.clamp(0, TONE as i32) as i16;
                         true
                     }
                     "eqTreble" => {
-                        audio.treble = rounded.clamp(0, TONE as i32) as i8;
+                        audio.treble = rounded.clamp(0, TONE as i32) as i16;
                         true
                     }
                     "eqBalance" => {
-                        audio.balance = (rounded - 100).clamp(-100, 100) as i8;
+                        audio.balance = (rounded - 100).clamp(-100, 100) as i16;
                         true
                     }
                     _ => false,

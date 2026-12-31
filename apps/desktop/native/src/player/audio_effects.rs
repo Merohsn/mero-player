@@ -15,18 +15,18 @@ pub(super) const BAND_KEYS: [&str; 10] = [
     "eq31", "eq62", "eq125", "eq250", "eq500", "eq1k", "eq2k", "eq4k", "eq8k", "eq16k",
 ];
 /// How far a band or a tone control reaches, in dB.
-pub(super) const GAIN: i8 = 12;
-pub(super) const TONE: i8 = 15;
+pub(super) const GAIN: i16 = 12;
+pub(super) const TONE: i16 = 15;
 /// Built-in curves, in the order the panel shows them.
 pub(super) const PRESETS: [&str; 6] = ["flat", "rock", "pop", "bass", "vocal", "classical"];
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Deserialize, Serialize)]
 #[serde(default, rename_all = "camelCase")]
 pub(super) struct Curve {
-    pub bands: [i8; 10],
-    pub bass: i8,
-    pub treble: i8,
-    pub balance: i8,
+    pub bands: [i16; 10],
+    pub bass: i16,
+    pub treble: i16,
+    pub balance: i16,
     pub normalise: bool,
 }
 
@@ -34,10 +34,10 @@ pub(super) struct Curve {
 #[serde(default, rename_all = "camelCase")]
 pub(super) struct AudioEffects {
     pub enabled: bool,
-    pub bands: [i8; 10],
-    pub bass: i8,
-    pub treble: i8,
-    pub balance: i8,
+    pub bands: [i16; 10],
+    pub bass: i16,
+    pub treble: i16,
+    pub balance: i16,
     pub normalise: bool,
     /// Name of the curve last applied: one of `PRESETS`, `custom`, or a saved name.
     pub preset: String,

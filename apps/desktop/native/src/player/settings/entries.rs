@@ -816,7 +816,7 @@ impl PlayerView {
                 let mut changed = true;
                 if let Some(index) = BAND_KEYS.iter().position(|name| name == key) {
                     let amount = value.as_i64().unwrap_or_default() as i32;
-                    next.bands[index] = amount.clamp(-(GAIN as i32), GAIN as i32) as i8;
+                    next.bands[index] = amount.clamp(-(GAIN as i32), GAIN as i32) as i16;
                 } else if let Some(flag) = value.as_bool() {
                     match *key {
                         "enabled" => next.enabled = flag,
@@ -826,9 +826,9 @@ impl PlayerView {
                 } else {
                     let amount = value.as_i64().unwrap_or_default() as i32;
                     match *key {
-                        "eqBass" => next.bass = amount.clamp(0, TONE as i32) as i8,
-                        "eqTreble" => next.treble = amount.clamp(0, TONE as i32) as i8,
-                        "eqBalance" => next.balance = amount.clamp(-100, 100) as i8,
+                        "eqBass" => next.bass = amount.clamp(0, TONE as i32) as i16,
+                        "eqTreble" => next.treble = amount.clamp(0, TONE as i32) as i16,
+                        "eqBalance" => next.balance = amount.clamp(-100, 100) as i16,
                         _ => changed = false,
                     }
                 }
