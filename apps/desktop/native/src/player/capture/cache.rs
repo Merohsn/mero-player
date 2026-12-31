@@ -145,7 +145,7 @@ impl Lease {
             }
         }
         let _reset = Reset(&b.saving);
-        let mut out = reserve_file(directory, "OpenPlayer-stream-", "mkv")?;
+        let mut out = reserve_file(directory, "MeroPlayer-stream-", "mkv")?;
         let path = out.playback_path(&b.mpv)?;
         ensure!(
             !cancel.load(Ordering::Acquire) && self.ranges()?.iter().any(|r| r.covers(start, end)),

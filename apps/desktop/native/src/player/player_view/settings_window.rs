@@ -300,7 +300,7 @@ impl PlayerView {
 }
 
 fn window_title(ui: &UiState) -> String {
-    format!("OpenPlayer · {}", ui.label("settings.title"))
+    format!("Mero Player · {}", ui.label("settings.title"))
 }
 
 fn settings_options(requested: WindowPreferences, title: String, cx: &App) -> WindowOptions {

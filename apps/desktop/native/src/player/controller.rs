@@ -162,6 +162,7 @@ pub(super) struct Controller {
     capture: capture::Capture,
     #[cfg(windows)]
     pub(super) picture: super::picture::Picture,
+    pub(super) audio: super::audio_effects::AudioEffects,
     subtitle_style: SubtitleStyle,
     #[cfg(windows)]
     frame_generation_resolution: FrameGenerationResolution,
@@ -225,6 +226,7 @@ impl Controller {
             capture: capture::Capture::default(),
             #[cfg(windows)]
             picture: Default::default(),
+            audio: Default::default(),
             subtitle_style: SubtitleStyle::default(),
             #[cfg(windows)]
             frame_generation_resolution: FrameGenerationResolution::default(),
@@ -360,6 +362,12 @@ impl Controller {
         #[cfg(windows)]
         if let Err(err) = self.picture.apply_changes(&mpv, Default::default()) {
             eprintln!("Restore video adjustments: {err}");
+        }
+        if let Err(err) = self
+            .audio
+            .apply_changes(&mpv, &super::audio_effects::AudioEffects::default())
+        {
+            eprintln!("Restore audio effects: {err}");
         }
         mpv.set_property("mute", self.ui.muted)?;
         if self.subtitle_style != SubtitleStyle::default() {
@@ -1001,6 +1009,25 @@ impl Controller {
     }
 
     #[cfg(windows)]
+    pub(super) fn adjust_audio(
+        &mut self,
+        next: super::audio_effects::AudioEffects,
+    ) -> Result<()> {
+        if next == self.audio {
+            return Ok(());
+        }
+        if let Some(mpv) = &self.mpv {
+            next.apply_changes(mpv, &self.audio)?;
+        }
+        self.audio = next;
+        self.preferences.set(
+            preferences::AUDIO_EFFECTS,
+            Some(serde_json::to_string(&self.audio)?),
+        );
+        self.schedule_settings();
+        Ok(())
+    }
+
     pub(super) fn adjust_picture(&mut self, next: super::picture::Picture) -> Result<()> {
         if next == self.picture {
             return Ok(());

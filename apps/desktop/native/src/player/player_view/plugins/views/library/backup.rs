@@ -266,7 +266,7 @@ fn export(store: &Store, folder: &Path, history: bool, images: bool, servers: bo
             }
         }
     }
-    let file = folder.join(format!("OpenPlayer-{}.oplibrary", now()));
+    let file = folder.join(format!("MeroPlayer-{}.oplibrary", now()));
     let mut temp = tempfile::NamedTempFile::new_in(folder)?;
     {
         let mut writer = std::io::BufWriter::new(&mut temp);

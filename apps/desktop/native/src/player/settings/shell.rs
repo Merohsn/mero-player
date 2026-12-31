@@ -319,6 +319,7 @@ impl PlayerView {
         let p = self.palette;
         let content = match page {
             Section::Appearance => self.appearance(all, narrow, window, cx),
+            Section::Sound => self.sound_settings(all, narrow, cx),
             Section::Playback => {
                 let history =
                     |r: &&Entry| matches!(r.target, super::entries::Target::Native("incognito"));

@@ -85,7 +85,7 @@ impl EnhancedRecording {
         };
         let stop = Arc::new(AtomicBool::new(false));
         let done = stop.clone();
-        let path = reserve_file(directory, "OpenPlayer-video-", "mkv")?;
+        let path = reserve_file(directory, "MeroPlayer-video-", "mkv")?;
         let task = thread::Builder::new()
             .name("enhanced-recorder".into())
             .spawn(move || record(binary, stream, captions, path, encoding, &done))?;
@@ -117,7 +117,7 @@ impl EnhancedRecording {
             .join()
             .map_err(|_| anyhow::anyhow!("Video writer exited"))??;
         let directory = video.path.parent().context("Missing recording directory")?;
-        let output = reserve_file(directory, "OpenPlayer-recording-", self.format.extension())?;
+        let output = reserve_file(directory, "MeroPlayer-recording-", self.format.extension())?;
         let mut mux = command(FFMPEG.as_deref().context("Missing FFmpeg")?);
         mux.args(["-protocol_whitelist", "file", "-i"])
             .arg(&video.path);

@@ -246,6 +246,9 @@ impl Controller {
             self.picture =
                 super::super::picture::Picture::restore(stored.get(super::preferences::PICTURE));
         }
+        self.audio = super::super::audio_effects::AudioEffects::restore(
+            stored.get(super::preferences::AUDIO_EFFECTS),
+        );
         self.restore_capture_options(stored.get(super::preferences::CAPTURE_OPTIONS));
         self.subtitle_style = stored
             .get(super::preferences::SUBTITLE_STYLE)

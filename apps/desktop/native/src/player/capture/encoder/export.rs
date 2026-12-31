@@ -550,7 +550,7 @@ fn encode(
     for codec in codecs(spec) {
         let mut quality = spec.quality;
         loop {
-            let out = reserve_file(directory, "OpenPlayer-export-", spec.format.extension())?;
+            let out = reserve_file(directory, "MeroPlayer-export-", spec.format.extension())?;
             let mut cmd = worker(
                 spec.priority,
                 #[cfg(target_os = "macos")]

@@ -183,7 +183,7 @@ impl Excerpt {
                 ensure!(!cancelled.load(Ordering::Relaxed), "Export cancelled");
                 let name = encoder.name(false);
                 let quality = encoder.quality(8_000_000);
-                let output = reserve_file(directory, "OpenPlayer-clip-", format.extension())?;
+                let output = reserve_file(directory, "MeroPlayer-clip-", format.extension())?;
                 let encoded = match ffmpeg {
                     None => encode_with_mpv(source, &output, name, &quality, cancelled, Some(self)),
                     Some(binary) => encode_with_ffmpeg(
@@ -266,7 +266,7 @@ pub(super) fn encode(
                 );
                 let name = encoder.name(hevc);
                 let quality = encoder.quality(bitrate);
-                let output = reserve_file(directory, "OpenPlayer-encoded-", format.extension())?;
+                let output = reserve_file(directory, "MeroPlayer-encoded-", format.extension())?;
                 let result = match ffmpeg {
                     Some(binary) => {
                         encode_with_ffmpeg(binary, source, &output, name, &quality, cancelled, None)

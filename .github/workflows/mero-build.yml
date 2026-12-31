@@ -40,6 +40,9 @@ jobs:
           $env:PATH = "$env:GITHUB_WORKSPACE\vendor\native\mpv\windows-x64;$env:PATH"
           cargo test --locked -p openplayer-desktop --lib contrast_tests -- --nocapture
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # The equaliser builds a real filter chain, so it needs the engine too.
+          cargo test --locked -p openplayer-desktop --lib audio_effects -- --nocapture
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: List output
         shell: pwsh
         run: Get-ChildItem -Recurse target/release/bundle/nsis | Select-Object Name,Length

@@ -366,7 +366,7 @@ fn export(cues: &BTreeMap<u64, Cue>, dual: bool, clean: bool, vtt: bool) -> Resu
         .duration_since(std::time::UNIX_EPOCH)?
         .as_millis();
     let ext = if vtt { "vtt" } else { "srt" };
-    let path = root.join(format!("OpenPlayer-{t}.{ext}"));
+    let path = root.join(format!("MeroPlayer-{t}.{ext}"));
     let mut out = tempfile::NamedTempFile::new_in(&root)?;
     write_captions(&mut out, cues, dual, clean, vtt)?;
     out.persist_noclobber(&path)?;

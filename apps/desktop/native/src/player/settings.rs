@@ -5,6 +5,7 @@ pub(super) mod layout_editor;
 mod navigation;
 mod rows;
 mod shell;
+mod sound;
 mod storage;
 pub(super) use navigation::{PreferencesView, Section, WindowPreferences};
 mod ai;

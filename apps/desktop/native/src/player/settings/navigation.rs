@@ -10,6 +10,7 @@ pub(in crate::player) enum Section {
     #[default]
     Appearance,
     Playback,
+    Sound,
     #[cfg(windows)]
     Picture,
     Subtitles,
@@ -28,6 +29,7 @@ impl Section {
     pub(super) const ALL: &'static [(Self, &'static str, usize)] = &[
         (Self::Appearance, "palette", 0),
         (Self::Playback, "play", 0),
+        (Self::Sound, "volume", 0),
         #[cfg(windows)]
         (Self::Picture, "tracks", 0),
         (Self::Subtitles, "subtitles", 0),
@@ -46,6 +48,7 @@ impl Section {
         match self {
             Self::Appearance => "appearance",
             Self::Playback => "playback",
+            Self::Sound => "sound",
             #[cfg(windows)]
             Self::Picture => "picture",
             Self::Subtitles => "subtitles",

@@ -45,6 +45,7 @@ pub(super) const NATIVE_PLAYBACK_CONTROLS: &str = "hiddenNativePlaybackControls"
 pub(super) const EXPORT_QUEUE: &str = "nativeVideoExportQueue";
 pub(super) const CAPTURE_OPTIONS: &str = "nativeCaptureOptions";
 pub(super) const PICTURE: &str = "nativePicture";
+pub(super) const AUDIO_EFFECTS: &str = "nativeAudioEffects";
 pub(super) const SUBTITLE_STYLE: &str = "nativeSubtitleStyle";
 pub(super) const FRAME_GENERATION_RESOLUTION: &str = "nativeFrameGenerationResolution";
 pub(super) const NEURAL_RENDERING: &str = "nativeNeuralRendering";
@@ -211,6 +212,7 @@ impl Preferences {
                 EXPORT_QUEUE,
                 CAPTURE_OPTIONS,
                 PICTURE,
+                AUDIO_EFFECTS,
                 SUBTITLE_STYLE,
                 FRAME_GENERATION_RESOLUTION,
                 NEURAL_RENDERING,

@@ -32,6 +32,7 @@ pub(super) enum Target {
     MediaAccess,
     #[cfg(windows)]
     Picture(&'static str),
+    Audio(&'static str),
 }
 #[derive(Clone)]
 pub(super) struct OptionItem {
@@ -488,6 +489,67 @@ impl PlayerView {
                 OptionItem::new(json!(true), ui.label("settings.access.full")),
             ]),
         ));
+        {
+            use crate::player::audio_effects::{AudioEffects, BAND_KEYS, GAIN, TONE};
+            let audio = self.audio_effects();
+            rows.push(Entry::new(
+                ui,
+                Sound,
+                "settings.sound.enabled",
+                Target::Audio("enabled"),
+                json!(audio.enabled),
+                json!(AudioEffects::default().enabled),
+                Switch,
+            ));
+            for (index, key) in BAND_KEYS.into_iter().enumerate() {
+                rows.push(Entry::new(
+                    ui,
+                    Sound,
+                    &format!("settings.sound.{key}"),
+                    Target::Audio(key),
+                    json!(audio.bands[index]),
+                    json!(0),
+                    Slider {
+                        name: key,
+                        min: -(GAIN as f64),
+                        max: GAIN as f64,
+                    },
+                ));
+            }
+            for (key, value, min, max) in [
+                ("bass", audio.bass, 0., TONE as f64),
+                ("treble", audio.treble, 0., TONE as f64),
+                ("balance", audio.balance, -100., 100.),
+            ] {
+                let command: &'static str = match key {
+                    "bass" => "eqBass",
+                    "treble" => "eqTreble",
+                    _ => "eqBalance",
+                };
+                rows.push(Entry::new(
+                    ui,
+                    Sound,
+                    &format!("settings.sound.{key}"),
+                    Target::Audio(command),
+                    json!(value),
+                    json!(0),
+                    Slider {
+                        name: command,
+                        min,
+                        max,
+                    },
+                ));
+            }
+            rows.push(Entry::new(
+                ui,
+                Sound,
+                "settings.sound.normalise",
+                Target::Audio("normalise"),
+                json!(audio.normalise),
+                json!(AudioEffects::default().normalise),
+                Switch,
+            ));
+        }
         for (menu, section) in [(false, Toolbar), (true, Menu)] {
             rows.push(Entry::new(
                 ui,
@@ -747,6 +809,33 @@ impl PlayerView {
                         .unwrap_or_else(|| value.to_string())
                 };
                 return self.set_plugin_field(owner, id, &arg, cx);
+            }
+            Target::Audio(key) => {
+                use crate::player::audio_effects::{BAND_KEYS, GAIN, TONE};
+                let mut next = self.audio_effects();
+                let mut changed = true;
+                if let Some(index) = BAND_KEYS.iter().position(|name| name == key) {
+                    let amount = value.as_i64().unwrap_or_default() as i32;
+                    next.bands[index] = amount.clamp(-(GAIN as i32), GAIN as i32) as i8;
+                } else if let Some(flag) = value.as_bool() {
+                    match *key {
+                        "enabled" => next.enabled = flag,
+                        "normalise" => next.normalise = flag,
+                        _ => changed = false,
+                    }
+                } else {
+                    let amount = value.as_i64().unwrap_or_default() as i32;
+                    match *key {
+                        "eqBass" => next.bass = amount.clamp(0, TONE as i32) as i8,
+                        "eqTreble" => next.treble = amount.clamp(0, TONE as i32) as i8,
+                        "eqBalance" => next.balance = amount.clamp(-100, 100) as i8,
+                        _ => changed = false,
+                    }
+                }
+                if changed {
+                    next.touch();
+                    self.change_audio_effects(next, cx);
+                }
             }
             #[cfg(windows)]
             Target::Picture(key) => {

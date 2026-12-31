@@ -100,13 +100,13 @@ impl Screenshot {
                 image::RgbaImage::from_raw(width, height, frame.rgba)
                     .context("Invalid enhanced frame")?
             } else {
-                let mut png = reserve_file(directory, "OpenPlayer-capture-", "png")?;
+                let mut png = reserve_file(directory, "MeroPlayer-capture-", "png")?;
                 write_screenshot(mpv, &mut png, ImageFormat::Png, self.subtitles)?;
                 image::open(&png)?.into_rgba8()
             };
             composite(&mut image, self.overlay.as_ref());
             ensure_source(mpv, source)?;
-            let file = reserve_file(directory, "OpenPlayer-", format.extension())?;
+            let file = reserve_file(directory, "MeroPlayer-", format.extension())?;
             let mut writer = BufWriter::new(fs::File::create(&file)?);
             let image = DynamicImage::ImageRgba8(image);
             match format {
@@ -144,7 +144,7 @@ fn save_original(
     subtitles: bool,
 ) -> Result<PathBuf> {
     ensure_source(mpv, source)?;
-    let mut file = reserve_file(directory, "OpenPlayer-", format.extension())?;
+    let mut file = reserve_file(directory, "MeroPlayer-", format.extension())?;
     if let Err(error) = write_screenshot(mpv, &mut file, format, subtitles) {
         if format == ImageFormat::Png {
             return Err(error);
@@ -152,7 +152,7 @@ fn save_original(
         // Distribution builds can omit the FFmpeg encoder for the requested format.
         let fallback = (|| -> Result<()> {
             ensure_source(mpv, source)?;
-            let mut png = reserve_file(directory, "OpenPlayer-capture-", "png")?;
+            let mut png = reserve_file(directory, "MeroPlayer-capture-", "png")?;
             write_screenshot(mpv, &mut png, ImageFormat::Png, subtitles)?;
             transcode_screenshot(&png, &file, format)
         })();
@@ -310,7 +310,7 @@ impl Recording {
         ensure_source(mpv, source)?;
         let mut output = reserve_file(
             directory,
-            "OpenPlayer-recording-",
+            "MeroPlayer-recording-",
             source_format(format, encoding).extension(),
         )?;
         let path = output.playback_path(mpv)?;
@@ -411,7 +411,7 @@ impl Recording {
             .context("The recording directory is missing")?;
         let mut output = reserve_file(
             directory,
-            "OpenPlayer-recording-",
+            "MeroPlayer-recording-",
             source_format(self.format, self.encoding).extension(),
         )?;
         mpv.command(

@@ -818,7 +818,8 @@
       "shortcuts": "Raccourcis",
       "about": "À propos",
       "subtitles": "Sous-titres",
-      "storage": "Stockage et cache"
+      "storage": "Stockage et cache",
+      "sound": "Sound"
     },
     "toolbar": {
       "native": "Boutons du lecteur",
@@ -995,6 +996,39 @@
       "openReleasePage": "Ouvrir la page de la version",
       "contributors": "Contributeurs",
       "viewLicense": "Afficher la licence"
+    },
+    "sound": {
+      "description": "Shapes the sound of everything you play. Changes apply while it plays.",
+      "enabled": "Equaliser and effects",
+      "enabledDescription": "Off means the audio goes through untouched.",
+      "eq31": "31 Hz",
+      "eq62": "62 Hz",
+      "eq125": "125 Hz",
+      "eq250": "250 Hz",
+      "eq500": "500 Hz",
+      "eq1k": "1 kHz",
+      "eq2k": "2 kHz",
+      "eq4k": "4 kHz",
+      "eq8k": "8 kHz",
+      "eq16k": "16 kHz",
+      "bass": "Bass boost",
+      "bassDescription": "Lifts the low end under 100 Hz.",
+      "treble": "Treble",
+      "trebleDescription": "Lifts everything above 8 kHz.",
+      "balance": "Balance",
+      "balanceDescription": "Turns one speaker down; the centre stays even.",
+      "normalise": "Even out volume",
+      "normaliseDescription": "Raises quiet passages and holds back loud ones while it plays.",
+      "save": "Save this curve",
+      "remove": "Remove",
+      "preset": {
+        "flat": "Flat",
+        "rock": "Rock",
+        "pop": "Pop",
+        "bass": "Bass",
+        "vocal": "Vocal",
+        "classical": "Classical"
+      }
     }
   },
   "media": {

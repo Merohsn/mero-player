@@ -1002,6 +1002,24 @@ impl PlayerView {
     pub(super) fn picture_output(&self) -> Option<&'static str> {
         self.renderer.as_ref().and_then(VideoRenderer::output_label)
     }
+    pub(super) fn audio_effects(&self) -> super::audio_effects::AudioEffects {
+        self.controller.audio.clone()
+    }
+    pub(super) fn change_audio_effects(
+        &mut self,
+        next: super::audio_effects::AudioEffects,
+        cx: &mut Context<Self>,
+    ) {
+        if next == self.controller.audio {
+            return;
+        }
+        self.preferences.invalidate();
+        if let Err(e) = self.controller.adjust_audio(next) {
+            eprintln!("Apply audio effects: {e}");
+        }
+        cx.notify();
+    }
+
     #[cfg(windows)]
     pub(super) fn change_picture(&mut self, next: super::picture::Picture, cx: &mut Context<Self>) {
         if next == self.controller.picture {
@@ -1136,6 +1154,38 @@ impl PlayerView {
         }
         if kind == "aiControl" {
             self.control_action(value, cx);
+            return;
+        }
+        if kind.starts_with("eq")
+            && let Some(level) = value.as_f64().filter(|v| v.is_finite())
+        {
+            use super::audio_effects::{BAND_KEYS, GAIN, TONE};
+            let mut audio = self.controller.audio.clone();
+            let rounded = level.round() as i32;
+            let handled = if let Some(i) = BAND_KEYS.iter().position(|key| *key == kind) {
+                audio.bands[i] = (rounded - GAIN as i32).clamp(-(GAIN as i32), GAIN as i32) as i8;
+                true
+            } else {
+                match kind {
+                    "eqBass" => {
+                        audio.bass = rounded.clamp(0, TONE as i32) as i8;
+                        true
+                    }
+                    "eqTreble" => {
+                        audio.treble = rounded.clamp(0, TONE as i32) as i8;
+                        true
+                    }
+                    "eqBalance" => {
+                        audio.balance = (rounded - 100).clamp(-100, 100) as i8;
+                        true
+                    }
+                    _ => false,
+                }
+            };
+            if handled {
+                audio.touch();
+                self.change_audio_effects(audio, cx);
+            }
             return;
         }
         #[cfg(windows)]

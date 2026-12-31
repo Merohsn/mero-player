@@ -16,6 +16,7 @@ mod interaction;
 mod isolation;
 mod locale;
 mod media_info;
+mod audio_effects;
 mod menu;
 mod motion;
 mod panels;
