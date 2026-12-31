@@ -57,6 +57,12 @@ jobs:
           Write-Output "installing $($setup.FullName)"
           Start-Process -FilePath $setup.FullName -ArgumentList '/S' -Wait
           Get-ChildItem "$env:LOCALAPPDATA\Programs" -ErrorAction SilentlyContinue | Select-Object Name
+      - name: Check the shortcut icon survives an upgrade
+        shell: powershell
+        run: |
+          $setup = Get-ChildItem target/release/bundle/nsis/*x64-setup.exe |
+            Where-Object { $_.Name -notmatch 'update' } | Select-Object -First 1
+          ./tests/icon-upgrade-check.ps1 -SetupPath $setup.FullName -IconSource "$env:GITHUB_WORKSPACE\apps\desktop\native\icons\icon.ico" -OutDir "$env:GITHUB_WORKSPACE\branding"
       - name: Open a video and capture the window
         shell: powershell
         run: |

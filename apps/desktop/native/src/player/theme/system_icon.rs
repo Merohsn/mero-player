@@ -39,7 +39,7 @@ pub(super) fn sync_shortcut(image: Option<&RgbaImage>) -> Option<()> {
     use windows_sys::Win32::UI::Shell::{SHCNE_UPDATEITEM, SHCNF_PATHW, SHChangeNotify};
     let file = std::env::current_exe()
         .ok()?
-        .with_file_name("openplayer-shortcut.ico");
+        .with_file_name("mero-player-shortcut.ico");
     let info = std::fs::symlink_metadata(&file).ok()?;
     if !info.is_file() || info.len() > 1024 * 1024 {
         return None;

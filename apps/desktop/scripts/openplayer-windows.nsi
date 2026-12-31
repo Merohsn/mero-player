@@ -239,9 +239,10 @@ Section "Mero Player" SEC_PLAYER
   SetOutPath "$INSTDIR"
   WriteUninstaller "$INSTDIR\uninstall.exe"
 
-  SetOverwrite off
+  ; The shortcut icon must be replaced on every install. Leaving the previous
+  ; file in place left upgrades showing the icon from the first install.
+  Delete "$INSTDIR\mero-player-shortcut.ico"
   File /oname=mero-player-shortcut.ico "${APP_ICON}"
-  SetOverwrite on
   CreateShortcut "$SMPROGRAMS\Mero Player.lnk" "$INSTDIR\mero-player.exe" "" "$INSTDIR\mero-player-shortcut.ico" 0
   WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayName" "Mero Player"
   WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayVersion" "${PRODUCT_VERSION}"
